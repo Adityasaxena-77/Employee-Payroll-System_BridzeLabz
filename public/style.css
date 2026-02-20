@@ -1,0 +1,293 @@
+/* ───────────────────────────────────────────────
+   Employee Payroll System - style.css
+─────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:    #4a5568;
+  --accent:     #48bb78;
+  --accent-dark:#38a169;
+  --danger:     #e53e3e;
+  --danger-dark:#c53030;
+  --edit:       #48bb78;
+  --bg:         #f7fafc;
+  --card-bg:    #ffffff;
+  --border:     #e2e8f0;
+  --text:       #2d3748;
+  --muted:      #718096;
+  --header-bg:  #4a5568;
+  --header-text:#ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ─── LAYOUT ─────────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ─── PAGE HEADER ────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.page-header h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+/* ─── BUTTONS ────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem 1.1rem;
+  border: none;
+  border-radius: .45rem;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.97); }
+
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); }
+
+.btn-danger  { background: var(--danger); color: #fff; }
+.btn-danger:hover  { background: var(--danger-dark); }
+
+.btn-secondary { background: #edf2f7; color: var(--text); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+.btn-icon {
+  width: 2.2rem; height: 2.2rem;
+  padding: 0;
+  border-radius: .4rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; cursor: pointer; font-size: .95rem;
+  transition: background .2s, transform .1s;
+}
+.btn-icon:active { transform: scale(.9); }
+.btn-icon-edit   { background: var(--edit); color: #fff; }
+.btn-icon-edit:hover { background: var(--accent-dark); }
+.btn-icon-delete { background: var(--danger); color: #fff; }
+.btn-icon-delete:hover { background: var(--danger-dark); }
+
+/* ─── STAT CARDS ─────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.stat-icon {
+  font-size: 1.75rem;
+  flex-shrink: 0;
+  opacity: .8;
+}
+
+.stat-info label {
+  display: block;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .2rem;
+}
+
+.stat-info .value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ─── TABLE ──────────────────────────────────── */
+.table-wrapper {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.emp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+
+.emp-table thead tr {
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+
+.emp-table th {
+  padding: .85rem 1rem;
+  text-align: left;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.emp-table td {
+  padding: .9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.emp-table tbody tr:last-child td { border-bottom: none; }
+.emp-table tbody tr:hover { background: #f8fafc; }
+.emp-table tbody tr.high-salary { background: #dcfce7; }
+.emp-table tbody tr.high-salary:hover { background: #bbf7d0; }
+
+/* ─── EMPLOYEE NAME CELL ─────────────────────── */
+.emp-cell {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.emp-avatar {
+  width: 2.2rem; height: 2.2rem;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .85rem; color: #fff;
+  flex-shrink: 0;
+}
+
+.emp-name { font-weight: 600; }
+
+/* ─── DEPT BADGE ─────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: .2rem .65rem;
+  border-radius: .3rem;
+  font-size: .78rem;
+  font-weight: 500;
+  background: #edf2f7;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* ─── ACTION CELL ────────────────────────────── */
+.actions-cell { display: flex; gap: .4rem; }
+
+/* ─── FORM PAGES ─────────────────────────────── */
+.form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: 2rem;
+  max-width: 560px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: .4rem;
+  color: var(--text);
+}
+
+.form-control {
+  width: 100%;
+  padding: .6rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  font-size: .9rem;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(72,187,120,.2);
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-actions {
+  display: flex; gap: .75rem; margin-top: 1.5rem;
+}
+
+/* ─── ALERTS ─────────────────────────────────── */
+.alert {
+  padding: .75rem 1rem;
+  border-radius: .4rem;
+  font-size: .88rem;
+  margin-bottom: 1.25rem;
+}
+.alert-danger { background: #fff5f5; border: 1px solid #fed7d7; color: #c53030; }
+
+/* ─── EMPTY STATE ────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--muted);
+}
+.empty-state p { font-size: 1rem; }
+
+/* ─── SEARCH BAR ─────────────────────────────── */
+.search-icon { font-size: 1.25rem; color: var(--muted); cursor: pointer; }
+
+/* ─── SALARY CALCULATED PREVIEW ──────────────── */
+.salary-preview {
+  margin-top: .5rem;
+  padding: .6rem .9rem;
+  background: #f0fff4;
+  border: 1px solid #c6f6d5;
+  border-radius: .4rem;
+  font-size: .82rem;
+  color: #276749;
+  display: none;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  .emp-table { font-size: .8rem; }
+  .emp-table th, .emp-table td { padding: .65rem .65rem; }
+}

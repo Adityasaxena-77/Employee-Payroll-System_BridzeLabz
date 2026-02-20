@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Employee - EPS</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<div class="container">
+
+  <div class="page-header">
+    <h1>Edit Employee</h1>
+    <a href="/" class="btn btn-secondary">← Back to Dashboard</a>
+  </div>
+
+  <div class="form-card">
+    <% if (error) { %>
+      <div class="alert alert-danger">⚠️ <%= error %></div>
+    <% } %>
+
+    <form action="/edit/<%= employee.id %>" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" class="form-control"
+                 value="<%= employee.name %>" required/>
+        </div>
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" class="form-control">
+            <option value="Male"   <%= employee.gender === 'Male'   ? 'selected' : '' %>>Male</option>
+            <option value="Female" <%= employee.gender === 'Female' ? 'selected' : '' %>>Female</option>
+            <option value="Other"  <%= employee.gender === 'Other'  ? 'selected' : '' %>>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="department">Department *</label>
+          <input type="text" id="department" name="department" class="form-control"
+                 value="<%= employee.department %>" required/>
+        </div>
+        <div class="form-group">
+          <label for="startDate">Start Date</label>
+          <input type="date" id="startDate" name="startDate" class="form-control"
+                 value="<%= employee.startDate %>"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="salary">Basic Salary (₹) *</label>
+        <input type="number" id="salary" name="salary" class="form-control"
+               value="<%= employee.salary %>" min="0" step="0.01" required oninput="updatePreview()"/>
+        <div class="salary-preview" id="salaryPreview"></div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+        <a href="/" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<script>
+function updatePreview() {
+  const val = parseFloat(document.getElementById('salary').value);
+  const preview = document.getElementById('salaryPreview');
+  if (!isNaN(val) && val >= 0) {
+    const tax = val * 0.12;
+    const net = val - tax;
+    preview.style.display = 'block';
+    preview.innerHTML =
+      `Tax (12%): <strong>₹${tax.toFixed(2)}</strong> &nbsp;|&nbsp; Net Salary: <strong>₹${net.toFixed(2)}</strong>`;
+  } else {
+    preview.style.display = 'none';
+  }
+}
+// Show preview on load
+window.onload = updatePreview;
+</script>
+</body>
+</html>

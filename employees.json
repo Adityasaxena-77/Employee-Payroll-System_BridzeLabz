@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1700000000001,
+    "name": "Kumar Lal",
+    "gender": "Male",
+    "department": "Engineer",
+    "salary": 28000,
+    "startDate": "2014-01-12"
+  },
+  {
+    "id": 1700000000002,
+    "name": "Manoj Das",
+    "gender": "Male",
+    "department": "Finance",
+    "salary": 29142,
+    "startDate": "2014-04-01"
+  },
+  {
+    "id": 1771577650442,
+    "name": "satyam dubey",
+    "gender": "Male",
+    "department": "CSE",
+    "salary": 50000,
+    "startDate": "2026-02-20"
+  },
+  {
+    "id": 1771578427380,
+    "name": "JATIN KANT",
+    "gender": "Male",
+    "department": "CSE",
+    "salary": 26000,
+    "startDate": "2026-02-20"
+  },
+  {
+    "id": 1771578466812,
+    "name": "GOPAL BANSAL",
+    "gender": "Male",
+    "department": "CSE",
+    "salary": 68000,
+    "startDate": "2026-02-20"
+  }
+]

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Payroll System - Dashboard</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<div class="container">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Employee Details</h1>
+    <div class="header-actions">
+      <span class="search-icon">🔍</span>
+      <a href="/add" class="btn btn-primary">✓ Add User</a>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <label>Total Employees</label>
+        <div class="value"><%= totalEmployees %></div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🏛️</div>
+      <div class="stat-info">
+        <label>Departments</label>
+        <div class="value"><%= departments %></div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div class="stat-info">
+        <label>Total Basic Salary</label>
+        <div class="value">₹<%= totalBasic.toLocaleString('en-IN', {minimumFractionDigits:2,maximumFractionDigits:2}) %></div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-info">
+        <label>Total Tax (TTD)</label>
+        <div class="value">₹<%= totalTax.toLocaleString('en-IN', {minimumFractionDigits:2,maximumFractionDigits:2}) %></div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">💸</div>
+      <div class="stat-info">
+        <label>Total Net Salary</label>
+        <div class="value">₹<%= totalNet.toLocaleString('en-IN', {minimumFractionDigits:2,maximumFractionDigits:2}) %></div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📈</div>
+      <div class="stat-info">
+        <label>Average Salary</label>
+        <div class="value">₹<%= avgSalary.toLocaleString('en-IN', {minimumFractionDigits:2,maximumFractionDigits:2}) %></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <div class="table-wrapper">
+    <% if (employees.length === 0) { %>
+      <div class="empty-state">
+        <p>No employees found. <a href="/add">Add your first employee →</a></p>
+      </div>
+    <% } else { %>
+    <table class="emp-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Gender</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>Start Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% 
+          const avatarColors = ['#68d391','#76e4f7','#fbb6ce','#fbd38d','#b794f4','#fc8181'];
+          employees.forEach((emp, i) => {
+            const tax = emp.salary * 0.12;
+            const net = emp.salary - tax;
+            const color = avatarColors[i % avatarColors.length];
+            const isHighSalary = emp.salary > 50000;
+        %>
+        <tr <% if (isHighSalary) { %>class="high-salary"<% } %>>
+          <td>
+            <div class="emp-cell">
+              <div class="emp-avatar" style="background:<%= color %>">
+                <%= emp.name.charAt(0).toUpperCase() %>
+              </div>
+              <span class="emp-name"><%= emp.name %></span>
+            </div>
+          </td>
+          <td><%= emp.gender %></td>
+          <td><span class="badge"><%= emp.department %></span></td>
+          <td>₹<%= Number(emp.salary).toLocaleString('en-IN', {minimumFractionDigits:2,maximumFractionDigits:2}) %></td>
+          <td><%= formatDate(emp.startDate) %></td>
+          <td>
+            <div class="actions-cell">
+              <a href="/edit/<%= emp.id %>" class="btn-icon btn-icon-edit" title="Edit">✏️</a>
+              <a href="/delete/<%= emp.id %>" class="btn-icon btn-icon-delete" title="Delete"
+                 onclick="return confirm('Delete <%= emp.name %>?')">🗑️</a>
+            </div>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+  </div>
+
+</div>
+</body>
+</html>
